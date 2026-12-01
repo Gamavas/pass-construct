@@ -1,0 +1,156 @@
+{
+  "account": {
+    "conditions": [
+      { "id": "is-signed-in", "scriptName": "IsSignedIn", "highlight": true },
+      { "id": "on-signed-in", "scriptName": "OnSignedIn", "isTrigger": true, "highlight": true },
+      { "id": "on-signed-out", "scriptName": "OnSignedOut", "isTrigger": true },
+      { "id": "on-progress-loaded", "scriptName": "OnProgressLoaded", "isTrigger": true }
+    ],
+    "actions": [
+      {
+        "id": "sign-in",
+        "scriptName": "SignIn",
+        "isAsync": true,
+        "highlight": true,
+        "params": [{ "id": "ask-email", "type": "boolean", "initialValue": "false" }]
+      },
+      { "id": "sign-out", "scriptName": "SignOut", "isAsync": true },
+      { "id": "load-progress", "scriptName": "LoadProgress", "isAsync": true }
+    ],
+    "expressions": [
+      { "id": "player-id", "expressionName": "PlayerID", "returnType": "string" },
+      {
+        "id": "player-handle",
+        "expressionName": "PlayerHandle",
+        "returnType": "string",
+        "highlight": true
+      },
+      { "id": "player-name", "expressionName": "PlayerName", "returnType": "string" },
+      { "id": "player-avatar-url", "expressionName": "PlayerAvatarURL", "returnType": "string" },
+      { "id": "player-email", "expressionName": "PlayerEmail", "returnType": "string" },
+      { "id": "level", "expressionName": "Level", "returnType": "number" },
+      { "id": "xp", "expressionName": "XP", "returnType": "number" },
+      { "id": "level-title", "expressionName": "LevelTitle", "returnType": "string" },
+      { "id": "xp-to-next-level", "expressionName": "XPToNextLevel", "returnType": "number" }
+    ]
+  },
+  "achievements": {
+    "conditions": [
+      {
+        "id": "has-achievement",
+        "scriptName": "HasAchievement",
+        "params": [{ "id": "key", "type": "string" }]
+      },
+      {
+        "id": "on-unlocked",
+        "scriptName": "OnUnlocked",
+        "isTrigger": true,
+        "highlight": true,
+        "params": [{ "id": "key", "type": "string" }]
+      },
+      { "id": "on-any-unlocked", "scriptName": "OnAnyUnlocked", "isTrigger": true },
+      { "id": "on-achievements-loaded", "scriptName": "OnAchievementsLoaded", "isTrigger": true }
+    ],
+    "actions": [
+      {
+        "id": "unlock",
+        "scriptName": "Unlock",
+        "isAsync": true,
+        "highlight": true,
+        "params": [
+          { "id": "key", "type": "string" },
+          { "id": "show-notice", "type": "boolean", "initialValue": "true" }
+        ]
+      },
+      { "id": "load-achievements", "scriptName": "LoadAchievements", "isAsync": true }
+    ],
+    "expressions": [
+      { "id": "unlocked-key", "expressionName": "UnlockedKey", "returnType": "string" },
+      { "id": "unlocked-name", "expressionName": "UnlockedName", "returnType": "string" },
+      { "id": "unlocked-xp", "expressionName": "UnlockedXP", "returnType": "number" },
+      { "id": "unlock-was-new", "expressionName": "UnlockWasNew", "returnType": "number" },
+      { "id": "achievement-count", "expressionName": "AchievementCount", "returnType": "number" },
+      {
+        "id": "achievement-key",
+        "expressionName": "AchievementKey",
+        "returnType": "string",
+        "params": [{ "id": "index", "type": "number" }]
+      },
+      {
+        "id": "achievement-name",
+        "expressionName": "AchievementName",
+        "returnType": "string",
+        "params": [{ "id": "index", "type": "number" }]
+      },
+      {
+        "id": "achievement-description",
+        "expressionName": "AchievementDescription",
+        "returnType": "string",
+        "params": [{ "id": "index", "type": "number" }]
+      },
+      {
+        "id": "achievement-icon-url",
+        "expressionName": "AchievementIconURL",
+        "returnType": "string",
+        "params": [{ "id": "index", "type": "number" }]
+      },
+      {
+        "id": "achievement-xp",
+        "expressionName": "AchievementXP",
+        "returnType": "number",
+        "params": [{ "id": "index", "type": "number" }]
+      },
+      {
+        "id": "achievement-unlocked",
+        "expressionName": "AchievementUnlocked",
+        "returnType": "number",
+        "params": [{ "id": "index", "type": "number" }]
+      },
+      { "id": "achievements-json", "expressionName": "AchievementsJSON", "returnType": "string" }
+    ]
+  },
+  "store": {
+    "conditions": [
+      { "id": "owns-game", "scriptName": "OwnsGame", "highlight": true },
+      { "id": "on-ownership-checked", "scriptName": "OnOwnershipChecked", "isTrigger": true },
+      { "id": "on-purchased", "scriptName": "OnPurchased", "isTrigger": true, "highlight": true },
+      { "id": "on-purchase-cancelled", "scriptName": "OnPurchaseCancelled", "isTrigger": true }
+    ],
+    "actions": [
+      { "id": "check-ownership", "scriptName": "CheckOwnership", "isAsync": true },
+      { "id": "purchase", "scriptName": "Purchase", "isAsync": true, "highlight": true }
+    ]
+  },
+  "errors": {
+    "conditions": [
+      {
+        "id": "on-error",
+        "scriptName": "OnError",
+        "isTrigger": true,
+        "highlight": true,
+        "params": [
+          {
+            "id": "action",
+            "type": "combo",
+            "initialValue": "any",
+            "items": [
+              "any",
+              "sign-in",
+              "sign-out",
+              "unlock",
+              "achievements",
+              "progress",
+              "ownership",
+              "purchase"
+            ]
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      { "id": "error-code", "expressionName": "ErrorCode", "returnType": "string" },
+      { "id": "error-message", "expressionName": "ErrorMessage", "returnType": "string" },
+      { "id": "error-action", "expressionName": "ErrorAction", "returnType": "string" }
+    ]
+  }
+}

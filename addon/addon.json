@@ -1,0 +1,32 @@
+{
+  "is-c3-addon": true,
+  "sdk-version": 2,
+  "min-construct-version": "r401",
+  "type": "plugin",
+  "name": "Gamavas Pass",
+  "id": "Gamavas_Pass",
+  "version": "0.1.0.0",
+  "author": "Gamavas",
+  "website": "https://gamavas.fun",
+  "documentation": "https://developer.gamavas.fun/docs#construct",
+  "description": "Sign in with Gamavas: player accounts, achievements and XP that carry across games, and selling your game.",
+  "editor-scripts": ["plugin.js", "type.js", "instance.js"],
+  "file-list": [
+    "c3runtime/main.js",
+    "c3runtime/plugin.js",
+    "c3runtime/type.js",
+    "c3runtime/instance.js",
+    "c3runtime/conditions.js",
+    "c3runtime/actions.js",
+    "c3runtime/expressions.js",
+    "c3runtime/domSide.js",
+    "lang/en-US.json",
+    "aces.json",
+    "addon.json",
+    "icon.png",
+    "instance.js",
+    "plugin.js",
+    "type.js",
+    "pass.js"
+  ]
+}

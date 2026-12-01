@@ -1,0 +1,280 @@
+{
+  "languageTag": "en-US",
+  "fileDescription": "Strings for the Gamavas Pass plugin.",
+  "text": {
+    "plugins": {
+      "gamavas_pass": {
+        "name": "Gamavas Pass",
+        "description": "Sign in with Gamavas: player accounts, achievements and XP that carry across games, and selling your game.",
+        "help-url": "https://developer.gamavas.fun/docs#construct",
+        "properties": {
+          "client-id": {
+            "name": "Client ID",
+            "desc": "Your app's client ID from developer.gamavas.fun. It's public, so it's fine in your game."
+          },
+          "test-mode": {
+            "name": "Test mode",
+            "desc": "Free test purchases for you and the testers you add in the developer portal. Turn it off before you ship."
+          },
+          "analytics": {
+            "name": "Analytics",
+            "desc": "Send play time to your app's Analytics page while a signed-in player has the game open. Never earns XP."
+          },
+          "server": {
+            "name": "Server",
+            "desc": "Leave empty. Only for testing against another Gamavas, e.g. https://staging.gamavas.fun/api/auth."
+          }
+        },
+        "aceCategories": {
+          "account": "Account",
+          "achievements": "Achievements",
+          "store": "Store",
+          "errors": "Errors"
+        },
+        "conditions": {
+          "is-signed-in": {
+            "list-name": "Is signed in",
+            "display-text": "Is signed in",
+            "description": "True when a player is signed in. Players stay signed in between visits."
+          },
+          "on-signed-in": {
+            "list-name": "On signed in",
+            "display-text": "On signed in",
+            "description": "Triggered when a player signs in."
+          },
+          "on-signed-out": {
+            "list-name": "On signed out",
+            "display-text": "On signed out",
+            "description": "Triggered when the player signs out."
+          },
+          "on-progress-loaded": {
+            "list-name": "On progress loaded",
+            "display-text": "On progress loaded",
+            "description": "Triggered when 'Load progress' finishes. Read Level, XP, LevelTitle and XPToNextLevel."
+          },
+          "has-achievement": {
+            "list-name": "Has achievement",
+            "display-text": "Has achievement [b]{0}[/b]",
+            "description": "True if the player has the achievement, as of the last 'Load achievements' or unlock.",
+            "params": {
+              "key": { "name": "Key", "desc": "The achievement's key from the developer portal." }
+            }
+          },
+          "on-unlocked": {
+            "list-name": "On achievement unlocked",
+            "display-text": "On achievement [b]{0}[/b] unlocked",
+            "description": "Triggered when 'Unlock achievement' succeeds for this key, also when the player already had it (see UnlockWasNew).",
+            "params": {
+              "key": { "name": "Key", "desc": "The achievement's key from the developer portal." }
+            }
+          },
+          "on-any-unlocked": {
+            "list-name": "On any achievement unlocked",
+            "display-text": "On any achievement unlocked",
+            "description": "Triggered when 'Unlock achievement' succeeds for any key. Read UnlockedKey."
+          },
+          "on-achievements-loaded": {
+            "list-name": "On achievements loaded",
+            "display-text": "On achievements loaded",
+            "description": "Triggered when 'Load achievements' finishes. Read AchievementCount and AchievementKey(index) and the rest."
+          },
+          "owns-game": {
+            "list-name": "Owns game",
+            "display-text": "Owns game",
+            "description": "True if the player owns your game (bought it, or it's free), as of the last check or purchase."
+          },
+          "on-ownership-checked": {
+            "list-name": "On ownership checked",
+            "display-text": "On ownership checked",
+            "description": "Triggered when 'Check ownership' finishes. Then test 'Owns game'."
+          },
+          "on-purchased": {
+            "list-name": "On purchased",
+            "display-text": "On purchased",
+            "description": "Triggered when 'Purchase' finishes and the player owns the game."
+          },
+          "on-purchase-cancelled": {
+            "list-name": "On purchase cancelled",
+            "display-text": "On purchase cancelled",
+            "description": "Triggered when the player closed the checkout without buying."
+          },
+          "on-error": {
+            "list-name": "On error",
+            "display-text": "On {0} error",
+            "description": "Triggered when an action fails. Read ErrorCode and ErrorMessage. A player closing the sign-in popup is the error 'popup_closed'.",
+            "params": {
+              "action": {
+                "name": "Action",
+                "desc": "Which action failed.",
+                "items": {
+                  "any": "any",
+                  "sign-in": "sign-in",
+                  "sign-out": "sign-out",
+                  "unlock": "unlock",
+                  "achievements": "load achievements",
+                  "progress": "load progress",
+                  "ownership": "check ownership",
+                  "purchase": "purchase"
+                }
+              }
+            }
+          }
+        },
+        "actions": {
+          "sign-in": {
+            "list-name": "Sign in",
+            "display-text": "Sign in (ask for email: {0})",
+            "description": "Open the Gamavas sign-in popup. Use it from a click or touch, as browsers only allow popups then.",
+            "params": {
+              "ask-email": {
+                "name": "Ask for email",
+                "desc": "Also ask the player to share their email address."
+              }
+            }
+          },
+          "sign-out": {
+            "list-name": "Sign out",
+            "display-text": "Sign out",
+            "description": "Sign the player out of this game. Their Gamavas account stays signed in."
+          },
+          "load-progress": {
+            "list-name": "Load progress",
+            "display-text": "Load progress",
+            "description": "Get the player's Gamavas level and XP."
+          },
+          "unlock": {
+            "list-name": "Unlock achievement",
+            "display-text": "Unlock achievement [b]{0}[/b] (show notice: {1})",
+            "description": "Unlock an achievement for the signed-in player. Unlocking it again is harmless.",
+            "params": {
+              "key": { "name": "Key", "desc": "The achievement's key from the developer portal." },
+              "show-notice": {
+                "name": "Show notice",
+                "desc": "Show a small 'Achievement unlocked' notice the first time."
+              }
+            }
+          },
+          "load-achievements": {
+            "list-name": "Load achievements",
+            "display-text": "Load achievements",
+            "description": "Get this game's achievements and which ones the player has. Hidden ones appear once unlocked."
+          },
+          "check-ownership": {
+            "list-name": "Check ownership",
+            "display-text": "Check ownership",
+            "description": "Check whether the player owns your game. In test mode, only test purchases count."
+          },
+          "purchase": {
+            "list-name": "Purchase",
+            "display-text": "Purchase game",
+            "description": "Open Gamavas's checkout (card or purchased coins). Use it from a click or touch. Finishes when the player owns the game or closes the checkout."
+          }
+        },
+        "expressions": {
+          "player-id": {
+            "translated-name": "PlayerID",
+            "description": "The player's Gamavas ID, the same in every game. Empty when signed out."
+          },
+          "player-handle": {
+            "translated-name": "PlayerHandle",
+            "description": "The player's handle, e.g. ace."
+          },
+          "player-name": {
+            "translated-name": "PlayerName",
+            "description": "The player's display name."
+          },
+          "player-avatar-url": {
+            "translated-name": "PlayerAvatarURL",
+            "description": "The address of the player's picture, or empty."
+          },
+          "player-email": {
+            "translated-name": "PlayerEmail",
+            "description": "The player's email, if you asked for it and they agreed to share it."
+          },
+          "level": {
+            "translated-name": "Level",
+            "description": "The player's Gamavas level, after 'Load progress'."
+          },
+          "xp": {
+            "translated-name": "XP",
+            "description": "The player's total XP, after 'Load progress'."
+          },
+          "level-title": {
+            "translated-name": "LevelTitle",
+            "description": "The name of the player's level, after 'Load progress'."
+          },
+          "xp-to-next-level": {
+            "translated-name": "XPToNextLevel",
+            "description": "XP still needed for the next level, after 'Load progress'."
+          },
+          "unlocked-key": {
+            "translated-name": "UnlockedKey",
+            "description": "The key of the achievement just unlocked."
+          },
+          "unlocked-name": {
+            "translated-name": "UnlockedName",
+            "description": "The name of the achievement just unlocked."
+          },
+          "unlocked-xp": {
+            "translated-name": "UnlockedXP",
+            "description": "XP the player got for the achievement just unlocked (0 if they already had it)."
+          },
+          "unlock-was-new": {
+            "translated-name": "UnlockWasNew",
+            "description": "1 if the achievement just unlocked is new for the player, 0 if they already had it."
+          },
+          "achievement-count": {
+            "translated-name": "AchievementCount",
+            "description": "How many achievements 'Load achievements' returned."
+          },
+          "achievement-key": {
+            "translated-name": "AchievementKey",
+            "description": "The key of an achievement by index (from 0).",
+            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+          },
+          "achievement-name": {
+            "translated-name": "AchievementName",
+            "description": "The name of an achievement by index (from 0).",
+            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+          },
+          "achievement-description": {
+            "translated-name": "AchievementDescription",
+            "description": "The description of an achievement by index (from 0).",
+            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+          },
+          "achievement-icon-url": {
+            "translated-name": "AchievementIconURL",
+            "description": "The icon address of an achievement by index (from 0), or empty.",
+            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+          },
+          "achievement-xp": {
+            "translated-name": "AchievementXP",
+            "description": "The XP an achievement is worth, by index (from 0).",
+            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+          },
+          "achievement-unlocked": {
+            "translated-name": "AchievementUnlocked",
+            "description": "1 if the player has the achievement at this index (from 0), otherwise 0.",
+            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+          },
+          "achievements-json": {
+            "translated-name": "AchievementsJSON",
+            "description": "All loaded achievements as JSON, for the JSON object."
+          },
+          "error-code": {
+            "translated-name": "ErrorCode",
+            "description": "The last error's code, e.g. popup_closed, access_denied, signed_out, popup_blocked, forbidden."
+          },
+          "error-message": {
+            "translated-name": "ErrorMessage",
+            "description": "What went wrong, in words."
+          },
+          "error-action": {
+            "translated-name": "ErrorAction",
+            "description": "Which action failed: sign-in, sign-out, unlock, achievements, progress, ownership or purchase."
+          }
+        }
+      }
+    }
+  }
+}
