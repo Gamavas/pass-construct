@@ -32,6 +32,7 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
   _owned = false;
   _unlocked = { key: "", name: "", xpAwarded: 0, newlyUnlocked: false };
   _error = { action: "", code: "", message: "" };
+  _accessToken = "";
 
   constructor() {
     super({ domComponentId: DOM_COMPONENT_ID });
@@ -81,6 +82,7 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
     this._player = player;
     if ((before?.id ?? null) === (player?.id ?? null)) return;
     if (before) {
+      this._accessToken = "";
       this._progress = null;
       this._achievements = [];
       this._owned = false;
@@ -180,6 +182,18 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
     const bought = Boolean(await this.#call("purchase"));
     if (bought) this._owned = true;
     return bought;
+  }
+
+  /**
+   * The player's access token, refreshed when needed: send it to your own server, which asks
+   * Gamavas who it belongs to (@gamavas/pass-server's verifyPlayer). Throws signed_out if no one is.
+   */
+  async getAccessToken() {
+    const token = await this.#call("getAccessToken");
+    if (typeof token !== "string" || !token)
+      throw new GamavasPassError("signed_out", "Sign the player in first.");
+    this._accessToken = token;
+    return token;
   }
 
   /** For actions: run one, fire "On error" if it fails. Returns { value }, or null if it failed. */

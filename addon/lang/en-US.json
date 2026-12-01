@@ -57,7 +57,10 @@
             "display-text": "Has achievement [b]{0}[/b]",
             "description": "True if the player has the achievement, as of the last 'Load achievements' or unlock.",
             "params": {
-              "key": { "name": "Key", "desc": "The achievement's key from the developer portal." }
+              "key": {
+                "name": "Key",
+                "desc": "The achievement's key from the developer portal."
+              }
             }
           },
           "on-unlocked": {
@@ -65,7 +68,10 @@
             "display-text": "On achievement [b]{0}[/b] unlocked",
             "description": "Triggered when 'Unlock achievement' succeeds for this key, also when the player already had it (see UnlockWasNew).",
             "params": {
-              "key": { "name": "Key", "desc": "The achievement's key from the developer portal." }
+              "key": {
+                "name": "Key",
+                "desc": "The achievement's key from the developer portal."
+              }
             }
           },
           "on-any-unlocked": {
@@ -114,10 +120,16 @@
                   "achievements": "load achievements",
                   "progress": "load progress",
                   "ownership": "check ownership",
-                  "purchase": "purchase"
+                  "purchase": "purchase",
+                  "access-token": "get access token"
                 }
               }
             }
+          },
+          "on-access-token": {
+            "list-name": "On access token",
+            "display-text": "On access token",
+            "description": "Triggered when 'Get access token' finishes. Send AccessToken to your server."
           }
         },
         "actions": {
@@ -147,7 +159,10 @@
             "display-text": "Unlock achievement [b]{0}[/b] (show notice: {1})",
             "description": "Unlock an achievement for the signed-in player. Unlocking it again is harmless.",
             "params": {
-              "key": { "name": "Key", "desc": "The achievement's key from the developer portal." },
+              "key": {
+                "name": "Key",
+                "desc": "The achievement's key from the developer portal."
+              },
               "show-notice": {
                 "name": "Show notice",
                 "desc": "Show a small 'Achievement unlocked' notice the first time."
@@ -168,6 +183,11 @@
             "list-name": "Purchase",
             "display-text": "Purchase game",
             "description": "Open Gamavas's checkout (card or purchased coins). Use it from a click or touch. Finishes when the player owns the game or closes the checkout."
+          },
+          "get-access-token": {
+            "list-name": "Get access token",
+            "display-text": "Get access token",
+            "description": "Get the player's access token (refreshed if needed), for your own server to verify with Gamavas. Then 'On access token'."
           }
         },
         "expressions": {
@@ -230,32 +250,62 @@
           "achievement-key": {
             "translated-name": "AchievementKey",
             "description": "The key of an achievement by index (from 0).",
-            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to AchievementCount - 1."
+              }
+            }
           },
           "achievement-name": {
             "translated-name": "AchievementName",
             "description": "The name of an achievement by index (from 0).",
-            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to AchievementCount - 1."
+              }
+            }
           },
           "achievement-description": {
             "translated-name": "AchievementDescription",
             "description": "The description of an achievement by index (from 0).",
-            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to AchievementCount - 1."
+              }
+            }
           },
           "achievement-icon-url": {
             "translated-name": "AchievementIconURL",
             "description": "The icon address of an achievement by index (from 0), or empty.",
-            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to AchievementCount - 1."
+              }
+            }
           },
           "achievement-xp": {
             "translated-name": "AchievementXP",
             "description": "The XP an achievement is worth, by index (from 0).",
-            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to AchievementCount - 1."
+              }
+            }
           },
           "achievement-unlocked": {
             "translated-name": "AchievementUnlocked",
             "description": "1 if the player has the achievement at this index (from 0), otherwise 0.",
-            "params": { "index": { "name": "Index", "desc": "From 0 to AchievementCount - 1." } }
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to AchievementCount - 1."
+              }
+            }
           },
           "achievements-json": {
             "translated-name": "AchievementsJSON",
@@ -271,7 +321,11 @@
           },
           "error-action": {
             "translated-name": "ErrorAction",
-            "description": "Which action failed: sign-in, sign-out, unlock, achievements, progress, ownership or purchase."
+            "description": "Which action failed: sign-in, sign-out, unlock, achievements, progress, ownership, purchase or access-token."
+          },
+          "access-token": {
+            "translated-name": "AccessToken",
+            "description": "The player's access token, after 'Get access token'. Send it to your server, never show it."
           }
         }
       }

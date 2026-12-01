@@ -11,6 +11,7 @@
     "progress",
     "owns",
     "purchase",
+    "getAccessToken",
   ]);
   const NEEDS_GESTURE = new Set(["signIn", "purchase"]);
 

@@ -10,6 +10,7 @@ const ERROR_ACTIONS = [
   "progress",
   "ownership",
   "purchase",
+  "access-token",
 ];
 
 const sameKey = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
@@ -25,6 +26,9 @@ C3.Plugins.Gamavas_Pass.Cnds = {
     return true;
   },
   OnProgressLoaded() {
+    return true;
+  },
+  OnAccessToken() {
     return true;
   },
 

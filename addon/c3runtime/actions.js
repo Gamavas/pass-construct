@@ -10,6 +10,10 @@ C3.Plugins.Gamavas_Pass.Acts = {
   async SignOut() {
     await this._act("sign-out", () => this.signOut());
   },
+  async GetAccessToken() {
+    if (await this._act("access-token", () => this.getAccessToken()))
+      this._trigger(C3.Plugins.Gamavas_Pass.Cnds.OnAccessToken);
+  },
   async LoadProgress() {
     if (await this._act("progress", () => this.progress()))
       this._trigger(C3.Plugins.Gamavas_Pass.Cnds.OnProgressLoaded);

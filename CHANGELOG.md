@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (2026-12-01)
+
+- **Get access token** action, **On access token** trigger and `AccessToken` expression (and `getAccessToken()` for scripts): the player's access token for your own server to verify with `@gamavas/pass-server`. **On error** gains "get access token".
+
 ## 0.1.0 (2026-12-01)
 
 First release, for Construct 3 web exports (addon SDK v2, r401 or later).

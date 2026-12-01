@@ -23,6 +23,9 @@ C3.Plugins.Gamavas_Pass.Exps = {
   PlayerEmail() {
     return text(this._player?.email);
   },
+  AccessToken() {
+    return this._accessToken;
+  },
   Level() {
     return num(this._progress?.level);
   },

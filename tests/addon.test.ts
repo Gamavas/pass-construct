@@ -169,6 +169,10 @@ function fakeSdk(behavior: Behavior = {}) {
           record("purchase", args);
           return behavior.purchase ? behavior.purchase() : true;
         },
+        getAccessToken: async () => {
+          record("getAccessToken", []);
+          return user ? "token-1" : null;
+        },
       };
       sdk.created.push(pass);
       return pass;
@@ -485,6 +489,30 @@ describe("achievements and progress", () => {
   });
 });
 
+describe("access token", () => {
+  test("Get access token fills AccessToken and fires its trigger", async () => {
+    const { inst, pass } = await start(undefined, { user: PLAYER });
+    await Acts.GetAccessToken.call(inst);
+    expect(pass.calls.at(-1)).toMatchObject({ method: "getAccessToken" });
+    expect(fired(inst, "OnAccessToken")).toBe(1);
+    expect(Exps.AccessToken.call(inst)).toBe("token-1");
+    expect(await inst.getAccessToken()).toBe("token-1");
+    // Signing out forgets it.
+    await Acts.SignOut.call(inst);
+    expect(Exps.AccessToken.call(inst)).toBe("");
+  });
+
+  test("signed out: On error for access-token, with signed_out", async () => {
+    const { inst } = await start();
+    await Acts.GetAccessToken.call(inst);
+    expect(fired(inst, "OnAccessToken")).toBe(0);
+    expect(Exps.ErrorCode.call(inst)).toBe("signed_out");
+    expect(Exps.ErrorAction.call(inst)).toBe("access-token");
+    expect(Cnds.OnError.call(inst, 8)).toBe(true);
+    await expect(inst.getAccessToken()).rejects.toMatchObject({ code: "signed_out" });
+  });
+});
+
 describe("store", () => {
   test("check ownership", async () => {
     const { inst } = await start(undefined, { user: PLAYER, owns: true });
@@ -530,7 +558,7 @@ describe("the page side", () => {
     const replies: Any[] = [];
     handler.PostToRuntime = (name: string, data: Any) => replies.push({ name, data });
     handler.handlers.get("call")({ id: 9, method: "constructor", args: [] });
-    handler.handlers.get("call")({ id: 10, method: "getAccessToken", args: [] });
+    handler.handlers.get("call")({ id: 10, method: "signInWithRedirect", args: [] });
     await flush();
     expect(replies.map((r) => r.data.code)).toEqual(["bad_request", "bad_request"]);
     expect(pass.calls).toHaveLength(0);

@@ -97,6 +97,10 @@ const me = await pass.progress();          // { xp, level, title, toNextLevel }
 if (!(await pass.owns())) await pass.purchase();
 ```
 
+## Your server
+
+If your game has a server, use **Get access token**, then on **On access token** send `GamavasPass.AccessToken` to it (with the AJAX object, for example). In scripts: `await pass.getAccessToken()`. Send it to your own server, which asks Gamavas who it belongs to with `@gamavas/pass-server`'s `verifyPlayer`. Never trust a player ID your game sends.
+
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
