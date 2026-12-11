@@ -12,8 +12,11 @@
     "owns",
     "purchase",
     "getAccessToken",
+    "items",
+    "buy",
+    "consume",
   ]);
-  const NEEDS_GESTURE = new Set(["signIn", "purchase"]);
+  const NEEDS_GESTURE = new Set(["signIn", "purchase", "buy"]);
 
   const plain = (value) => (value === undefined ? null : JSON.parse(JSON.stringify(value)));
 

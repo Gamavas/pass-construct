@@ -1,20 +1,20 @@
 {
   "languageTag": "en-US",
-  "fileDescription": "Strings for the Gamavas Pass plugin.",
+  "fileDescription": "Strings for the Gamavas Passport plugin.",
   "text": {
     "plugins": {
       "gamavas_pass": {
-        "name": "Gamavas Pass",
+        "name": "Gamavas Passport",
         "description": "Sign in with Gamavas: player accounts, achievements and XP that carry across games, and selling your game.",
-        "help-url": "https://developer.gamavas.fun/docs#construct",
+        "help-url": "https://docs.gamavas.fun/sdks/construct",
         "properties": {
           "client-id": {
             "name": "Client ID",
-            "desc": "Your app's client ID from developer.gamavas.fun. It's public, so it's fine in your game."
+            "desc": "Your app's client ID from creators.gamavas.fun. It's public, so it's fine in your game."
           },
           "test-mode": {
             "name": "Test mode",
-            "desc": "Free test purchases for you and the testers you add in the developer portal. Turn it off before you ship."
+            "desc": "Free test purchases for you and the testers you add in Gamavas Creators. Turn it off before you ship."
           },
           "analytics": {
             "name": "Analytics",
@@ -29,6 +29,7 @@
           "account": "Account",
           "achievements": "Achievements",
           "store": "Store",
+          "items": "Items",
           "errors": "Errors"
         },
         "conditions": {
@@ -59,7 +60,7 @@
             "params": {
               "key": {
                 "name": "Key",
-                "desc": "The achievement's key from the developer portal."
+                "desc": "The achievement's key from Gamavas Creators."
               }
             }
           },
@@ -70,7 +71,7 @@
             "params": {
               "key": {
                 "name": "Key",
-                "desc": "The achievement's key from the developer portal."
+                "desc": "The achievement's key from Gamavas Creators."
               }
             }
           },
@@ -121,7 +122,10 @@
                   "progress": "load progress",
                   "ownership": "check ownership",
                   "purchase": "purchase",
-                  "access-token": "get access token"
+                  "access-token": "get access token",
+                  "items": "load items",
+                  "buy-item": "buy item",
+                  "consume-item": "use item"
                 }
               }
             }
@@ -130,6 +134,49 @@
             "list-name": "On access token",
             "display-text": "On access token",
             "description": "Triggered when 'Get access token' finishes. Send AccessToken to your server."
+          },
+          "has-item": {
+            "list-name": "Has item",
+            "display-text": "Has item [b]{0}[/b]",
+            "description": "True if the player holds the item, as of the last 'Load items', purchase or use.",
+            "params": {
+              "key": {
+                "name": "Key",
+                "desc": "The item's key from Gamavas Creators."
+              }
+            }
+          },
+          "on-items-loaded": {
+            "list-name": "On items loaded",
+            "display-text": "On items loaded",
+            "description": "Triggered when 'Load items' finishes. Read ItemCount, ItemKey(index) and the rest."
+          },
+          "on-item-bought": {
+            "list-name": "On item bought",
+            "display-text": "On item [b]{0}[/b] bought",
+            "description": "Triggered when 'Buy item' finishes and the player has the item. Read LastItemQuantity.",
+            "params": {
+              "key": {
+                "name": "Key",
+                "desc": "The item's key from Gamavas Creators."
+              }
+            }
+          },
+          "on-item-purchase-cancelled": {
+            "list-name": "On item purchase cancelled",
+            "display-text": "On item purchase cancelled",
+            "description": "Triggered when the player closed the item checkout without buying."
+          },
+          "on-item-consumed": {
+            "list-name": "On item used",
+            "display-text": "On item [b]{0}[/b] used",
+            "description": "Triggered when 'Use item' succeeds. Read LastItemQuantity for how many are left.",
+            "params": {
+              "key": {
+                "name": "Key",
+                "desc": "The item's key from Gamavas Creators."
+              }
+            }
           }
         },
         "actions": {
@@ -161,7 +208,7 @@
             "params": {
               "key": {
                 "name": "Key",
-                "desc": "The achievement's key from the developer portal."
+                "desc": "The achievement's key from Gamavas Creators."
               },
               "show-notice": {
                 "name": "Show notice",
@@ -182,12 +229,47 @@
           "purchase": {
             "list-name": "Purchase",
             "display-text": "Purchase game",
-            "description": "Open Gamavas's checkout (card or purchased coins). Use it from a click or touch. Finishes when the player owns the game or closes the checkout."
+            "description": "Open Gamavas's checkout (paid with Gams). Use it from a click or touch. Finishes when the player owns the game or closes the checkout."
           },
           "get-access-token": {
             "list-name": "Get access token",
             "display-text": "Get access token",
             "description": "Get the player's access token (refreshed if needed), for your own server to verify with Gamavas. Then 'On access token'."
+          },
+          "load-items": {
+            "list-name": "Load items",
+            "display-text": "Load items",
+            "description": "Load your game's items with what the player holds. Then 'On items loaded'."
+          },
+          "buy-item": {
+            "list-name": "Buy item",
+            "display-text": "Buy [b]{1}[/b] × item [b]{0}[/b]",
+            "description": "Open Gamavas's checkout for an item: Gamavas shows the price in Gams and asks the player to confirm. Use it from a click or touch. Finishes when the player has it or closes the checkout.",
+            "params": {
+              "key": {
+                "name": "Key",
+                "desc": "The item's key from Gamavas Creators."
+              },
+              "quantity": {
+                "name": "Quantity",
+                "desc": "How many (1 for a permanent item; up to 99 of a consumable)."
+              }
+            }
+          },
+          "consume-item": {
+            "list-name": "Use item",
+            "display-text": "Use [b]{1}[/b] × item [b]{0}[/b]",
+            "description": "Use up some of a consumable the player holds (a potion drunk). Fails with 'conflict' if they don't have that many.",
+            "params": {
+              "key": {
+                "name": "Key",
+                "desc": "The item's key from Gamavas Creators."
+              },
+              "quantity": {
+                "name": "Quantity",
+                "desc": "How many to use up."
+              }
+            }
           }
         },
         "expressions": {
@@ -326,6 +408,72 @@
           "access-token": {
             "translated-name": "AccessToken",
             "description": "The player's access token, after 'Get access token'. Send it to your server, never show it."
+          },
+          "item-quantity": {
+            "translated-name": "ItemQuantity",
+            "description": "How many of an item the player holds (1 for an owned permanent item), as last loaded.",
+            "params": {
+              "key": {
+                "name": "Key",
+                "desc": "The item's key from Gamavas Creators."
+              }
+            }
+          },
+          "item-count": {
+            "translated-name": "ItemCount",
+            "description": "How many items were loaded."
+          },
+          "item-key": {
+            "translated-name": "ItemKey",
+            "description": "The key of an item by index (from 0).",
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to ItemCount - 1."
+              }
+            }
+          },
+          "item-name": {
+            "translated-name": "ItemName",
+            "description": "The name of an item by index (from 0).",
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to ItemCount - 1."
+              }
+            }
+          },
+          "item-price": {
+            "translated-name": "ItemPrice",
+            "description": "The price in Gams of an item by index (from 0).",
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to ItemCount - 1."
+              }
+            }
+          },
+          "item-held": {
+            "translated-name": "ItemHeld",
+            "description": "How many the player holds of an item by index (from 0).",
+            "params": {
+              "index": {
+                "name": "Index",
+                "desc": "From 0 to ItemCount - 1."
+              }
+            }
+          },
+          "last-item-key": {
+            "translated-name": "LastItemKey",
+            "description": "The item of the last 'Buy item' or 'Use item'."
+          },
+          "last-item-quantity": {
+            "translated-name": "LastItemQuantity",
+            "description": "How many of it the player holds after the last 'Buy item' or 'Use item'."
+          },
+          "items-json": {
+            "translated-name": "ItemsJSON",
+            "description": "All loaded items as JSON, for the JSON object."
           }
         }
       }

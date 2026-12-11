@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-06)
+
+- Items sold for Gams, in a new **Items** category: **Load items**, **Buy item** (Gamavas's checkout, from a click or touch) and **Use item** actions; **Has item**, **On items loaded**, **On item bought**, **On item purchase cancelled** and **On item used** conditions; `ItemQuantity(key)`, `ItemCount`, `ItemKey`, `ItemName`, `ItemPrice`, `ItemHeld`, `LastItemKey`, `LastItemQuantity` and `ItemsJSON` expressions. Scripts get `items()`, `buy(key, { quantity })` and `consume(key, quantity)`. **On error** gains "load items", "buy item" and "use item".
+- Games are now bought with Gams.
+
 ## 0.2.0 (2026-12-01)
 
 - **Get access token** action, **On access token** trigger and `AccessToken` expression (and `getAccessToken()` for scripts): the player's access token for your own server to verify with `@gamavas/pass-server`. **On error** gains "get access token".

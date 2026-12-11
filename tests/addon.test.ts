@@ -113,6 +113,7 @@ type Behavior = {
   ready?: Promise<void>;
   signIn?: () => Promise<Any>;
   purchase?: () => Promise<boolean>;
+  buy?: () => Promise<boolean>;
   owns?: boolean;
 };
 
@@ -122,6 +123,10 @@ function fakeSdk(behavior: Behavior = {}) {
     create(options: Any) {
       const listeners = new Set<(p: Any) => void>();
       let user = behavior.user ?? null;
+      const inventory = [
+        { key: "gold-sword", name: "Gold sword", priceGams: 500, kind: "permanent", quantity: 0 },
+        { key: "potion", name: "Potion", priceGams: 50, kind: "consumable", quantity: 3 },
+      ];
       const set = (next: Any) => {
         user = next;
         for (const l of listeners) l(next);
@@ -172,6 +177,25 @@ function fakeSdk(behavior: Behavior = {}) {
         getAccessToken: async () => {
           record("getAccessToken", []);
           return user ? "token-1" : null;
+        },
+        items: async (...args: Any[]) => {
+          record("items", args);
+          return inventory.map((i) => ({ ...i }));
+        },
+        buy: async (key: string, opts: Any) => {
+          record("buy", [key, opts]);
+          if (behavior.buy) return behavior.buy();
+          const found = inventory.find((i) => i.key === key);
+          if (found) found.quantity += opts?.quantity ?? 1;
+          return true;
+        },
+        consume: async (key: string, quantity: number) => {
+          record("consume", [key, quantity]);
+          const found = inventory.find((i) => i.key === key);
+          if (!found || found.quantity < quantity)
+            throw passError("conflict", "The player doesn't have that many.");
+          found.quantity -= quantity;
+          return found.quantity;
         },
       };
       sdk.created.push(pass);
@@ -549,6 +573,55 @@ describe("store", () => {
     expect(Exps.ErrorCode.call(inst)).toBe("popup_blocked");
     expect(Cnds.OnError.call(inst, 7)).toBe(true);
     expect(Cnds.OnError.call(inst, 1)).toBe(false);
+  });
+});
+
+describe("items", () => {
+  test("load items fills the expressions and Has item", async () => {
+    const { inst } = await start(undefined, { user: PLAYER });
+    await Acts.LoadItems.call(inst);
+    expect(fired(inst, "OnItemsLoaded")).toBe(1);
+    expect(Exps.ItemCount.call(inst)).toBe(2);
+    expect(Exps.ItemKey.call(inst, 1)).toBe("potion");
+    expect(Exps.ItemPrice.call(inst, 0)).toBe(500);
+    expect(Exps.ItemQuantity.call(inst, "POTION")).toBe(3);
+    expect(Cnds.HasItem.call(inst, "potion")).toBe(true);
+    expect(Cnds.HasItem.call(inst, "gold-sword")).toBe(false);
+    expect(JSON.parse(Exps.ItemsJSON.call(inst))).toHaveLength(2);
+  });
+
+  test("buying an item opens the checkout inside the click and fires On item bought", async () => {
+    const { inst, pass } = await start(undefined, { user: PLAYER });
+    const done = Acts.BuyItem.call(inst, "potion", 5);
+    expect(pass.calls[0]).toEqual({
+      method: "buy",
+      args: ["potion", { quantity: 5 }],
+      active: true,
+    });
+    await done;
+    expect(Cnds.OnItemBought.call(inst, "potion")).toBe(true);
+    expect(fired(inst, "OnItemBought")).toBe(1);
+    expect(Exps.LastItemKey.call(inst)).toBe("potion");
+    expect(Exps.LastItemQuantity.call(inst)).toBe(8);
+  });
+
+  test("closing the item checkout fires On item purchase cancelled", async () => {
+    const { inst } = await start(undefined, { user: PLAYER, buy: async () => false });
+    await Acts.BuyItem.call(inst, "gold-sword", 1);
+    expect(fired(inst, "OnItemPurchaseCancelled")).toBe(1);
+    expect(fired(inst, "OnItemBought")).toBe(0);
+  });
+
+  test("using an item lowers the count; using too many fires On error for consume-item", async () => {
+    const { inst } = await start(undefined, { user: PLAYER });
+    await Acts.LoadItems.call(inst);
+    await Acts.ConsumeItem.call(inst, "potion", 2);
+    expect(fired(inst, "OnItemConsumed")).toBe(1);
+    expect(Exps.LastItemQuantity.call(inst)).toBe(1);
+    expect(Exps.ItemQuantity.call(inst, "potion")).toBe(1);
+    await Acts.ConsumeItem.call(inst, "potion", 5);
+    expect(Exps.ErrorCode.call(inst)).toBe("conflict");
+    expect(Exps.ErrorAction.call(inst)).toBe("consume-item");
   });
 });
 

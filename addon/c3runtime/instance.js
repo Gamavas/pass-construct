@@ -15,7 +15,7 @@ export class GamavasPassError extends Error {
 }
 
 /**
- * The Gamavas Pass object. Actions call the methods below; scripts can too, through
+ * The Gamavas Passport object. Actions call the methods below; scripts can too, through
  * `runtime.objects.GamavasPass.getFirstInstance()`. They return promises and throw GamavasPassError
  * like the JS SDK. The work happens in the page (domSide.js), as the game may run in a worker.
  */
@@ -30,6 +30,8 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
   _progress = null;
   _achievements = [];
   _owned = false;
+  _items = [];
+  _lastItem = { key: "", quantity: 0 };
   _unlocked = { key: "", name: "", xpAwarded: 0, newlyUnlocked: false };
   _error = { action: "", code: "", message: "" };
   _accessToken = "";
@@ -48,7 +50,7 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
       ["player", (e) => this.#setPlayer(e.player)],
     ]);
     if (!this.#options.clientId) {
-      console.warn("[Gamavas Pass] Set the Gamavas Pass object's Client ID property.");
+      console.warn("[Gamavas Passport] Set the Gamavas Passport object's Client ID property.");
       this.#ready = true;
       return;
     }
@@ -66,11 +68,11 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
         }),
       ]);
       if (started) {
-        if (started.error) console.warn(`[Gamavas Pass] ${started.error}`);
+        if (started.error) console.warn(`[Gamavas Passport] ${started.error}`);
         this.#setPlayer(started.player);
       }
     } catch (e) {
-      console.warn("[Gamavas Pass] Couldn't start.", e);
+      console.warn("[Gamavas Passport] Couldn't start.", e);
     }
     clearTimeout(timer);
     this.#ready = true;
@@ -85,6 +87,7 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
       this._accessToken = "";
       this._progress = null;
       this._achievements = [];
+      this._items = [];
       this._owned = false;
     }
     // Nothing listens while the game is loading: "Is signed in" covers it.
@@ -98,7 +101,10 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
   #call(method, args = []) {
     if (!this.#options.clientId)
       return Promise.reject(
-        new GamavasPassError("no_client_id", "Set the Gamavas Pass object's Client ID property."),
+        new GamavasPassError(
+          "no_client_id",
+          "Set the Gamavas Passport object's Client ID property.",
+        ),
       );
     const id = ++this.#nextId;
     return new Promise((resolve, reject) => {
@@ -184,6 +190,46 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
     return bought;
   }
 
+  /** Your game's items, with what the player holds. */
+  async items() {
+    const list = await this.#call("items");
+    this._items = Array.isArray(list) ? list : [];
+    return this._items.map((i) => ({ ...i }));
+  }
+
+  #held(key, quantity) {
+    const found = this._items.find((i) => i.key === key);
+    if (found) {
+      found.quantity = quantity;
+      found.owned = quantity > 0;
+    }
+    this._lastItem = { key, quantity };
+  }
+
+  /**
+   * Opens Gamavas's checkout for an item (Gamavas shows the price and asks the player to confirm).
+   * Resolves true once the player has it, false if they closed the checkout.
+   */
+  async buy(key, { quantity = 1 } = {}) {
+    const bought = Boolean(
+      await this.#call("buy", [String(key), { quantity: Number(quantity) || 1 }]),
+    );
+    if (bought) {
+      // Read back what they hold now: a consumable stacks on what they had.
+      await this.items().catch(() => {});
+      const held = this._items.find((i) => i.key === String(key))?.quantity ?? 1;
+      this.#held(String(key), held);
+    }
+    return bought;
+  }
+
+  /** Uses up some of a consumable the player holds. Resolves with how many are left. */
+  async consume(key, quantity = 1) {
+    const left = Number(await this.#call("consume", [String(key), Number(quantity) || 1])) || 0;
+    this.#held(String(key), left);
+    return left;
+  }
+
   /**
    * The player's access token, refreshed when needed: send it to your own server, which asks
    * Gamavas who it belongs to (@gamavas/pass-server's verifyPlayer). Throws signed_out if no one is.
@@ -213,7 +259,7 @@ C3.Plugins.Gamavas_Pass.Instance = class GamavasPassInstance extends globalThis.
 
   _release() {
     for (const waiter of this.#waiters.values())
-      waiter.reject(new GamavasPassError("released", "The Gamavas Pass object was released."));
+      waiter.reject(new GamavasPassError("released", "The Gamavas Passport object was released."));
     this.#waiters.clear();
     super._release();
   }

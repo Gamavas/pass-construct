@@ -34,6 +34,23 @@ C3.Plugins.Gamavas_Pass.Acts = {
     if (await this._act("ownership", () => this.owns()))
       this._trigger(C3.Plugins.Gamavas_Pass.Cnds.OnOwnershipChecked);
   },
+  async LoadItems() {
+    if (await this._act("items", () => this.items()))
+      this._trigger(C3.Plugins.Gamavas_Pass.Cnds.OnItemsLoaded);
+  },
+  async BuyItem(key, quantity) {
+    const done = await this._act("buy-item", () => this.buy(key, { quantity }));
+    if (!done) return;
+    this._trigger(
+      done.value
+        ? C3.Plugins.Gamavas_Pass.Cnds.OnItemBought
+        : C3.Plugins.Gamavas_Pass.Cnds.OnItemPurchaseCancelled,
+    );
+  },
+  async ConsumeItem(key, quantity) {
+    if (await this._act("consume-item", () => this.consume(key, quantity)))
+      this._trigger(C3.Plugins.Gamavas_Pass.Cnds.OnItemConsumed);
+  },
   async Purchase() {
     const done = await this._act("purchase", () => this.purchase());
     if (!done) return;

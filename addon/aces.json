@@ -308,6 +308,171 @@
       }
     ]
   },
+  "items": {
+    "conditions": [
+      {
+        "id": "has-item",
+        "scriptName": "HasItem",
+        "highlight": true,
+        "params": [
+          {
+            "id": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "id": "on-items-loaded",
+        "scriptName": "OnItemsLoaded",
+        "isTrigger": true
+      },
+      {
+        "id": "on-item-bought",
+        "scriptName": "OnItemBought",
+        "isTrigger": true,
+        "highlight": true,
+        "params": [
+          {
+            "id": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "id": "on-item-purchase-cancelled",
+        "scriptName": "OnItemPurchaseCancelled",
+        "isTrigger": true
+      },
+      {
+        "id": "on-item-consumed",
+        "scriptName": "OnItemConsumed",
+        "isTrigger": true,
+        "params": [
+          {
+            "id": "key",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "load-items",
+        "scriptName": "LoadItems",
+        "isAsync": true
+      },
+      {
+        "id": "buy-item",
+        "scriptName": "BuyItem",
+        "isAsync": true,
+        "highlight": true,
+        "params": [
+          {
+            "id": "key",
+            "type": "string"
+          },
+          {
+            "id": "quantity",
+            "type": "number",
+            "initialValue": "1"
+          }
+        ]
+      },
+      {
+        "id": "consume-item",
+        "scriptName": "ConsumeItem",
+        "isAsync": true,
+        "params": [
+          {
+            "id": "key",
+            "type": "string"
+          },
+          {
+            "id": "quantity",
+            "type": "number",
+            "initialValue": "1"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "id": "item-quantity",
+        "expressionName": "ItemQuantity",
+        "returnType": "number",
+        "params": [
+          {
+            "id": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "id": "item-count",
+        "expressionName": "ItemCount",
+        "returnType": "number"
+      },
+      {
+        "id": "item-key",
+        "expressionName": "ItemKey",
+        "returnType": "string",
+        "params": [
+          {
+            "id": "index",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "id": "item-name",
+        "expressionName": "ItemName",
+        "returnType": "string",
+        "params": [
+          {
+            "id": "index",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "id": "item-price",
+        "expressionName": "ItemPrice",
+        "returnType": "number",
+        "params": [
+          {
+            "id": "index",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "id": "item-held",
+        "expressionName": "ItemHeld",
+        "returnType": "number",
+        "params": [
+          {
+            "id": "index",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "id": "last-item-key",
+        "expressionName": "LastItemKey",
+        "returnType": "string"
+      },
+      {
+        "id": "last-item-quantity",
+        "expressionName": "LastItemQuantity",
+        "returnType": "number"
+      },
+      {
+        "id": "items-json",
+        "expressionName": "ItemsJSON",
+        "returnType": "string"
+      }
+    ]
+  },
   "errors": {
     "conditions": [
       {
@@ -329,7 +494,10 @@
               "progress",
               "ownership",
               "purchase",
-              "access-token"
+              "access-token",
+              "items",
+              "buy-item",
+              "consume-item"
             ]
           }
         ]

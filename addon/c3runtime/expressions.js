@@ -7,6 +7,10 @@ function at(inst, index) {
   return inst._achievements[Math.floor(num(index))] ?? null;
 }
 
+function item(inst, index) {
+  return inst._items[Math.floor(num(index))] ?? null;
+}
+
 C3.Plugins.Gamavas_Pass.Exps = {
   PlayerID() {
     return text(this._player?.id);
@@ -74,6 +78,37 @@ C3.Plugins.Gamavas_Pass.Exps = {
   },
   AchievementsJSON() {
     return JSON.stringify(this._achievements);
+  },
+
+  ItemQuantity(key) {
+    const found = this._items.find(
+      (i) => String(i.key).toLowerCase() === String(key).toLowerCase(),
+    );
+    return num(found?.quantity);
+  },
+  ItemCount() {
+    return this._items.length;
+  },
+  ItemKey(index) {
+    return text(item(this, index)?.key);
+  },
+  ItemName(index) {
+    return text(item(this, index)?.name);
+  },
+  ItemPrice(index) {
+    return num(item(this, index)?.priceGams);
+  },
+  ItemHeld(index) {
+    return num(item(this, index)?.quantity);
+  },
+  LastItemKey() {
+    return this._lastItem.key;
+  },
+  LastItemQuantity() {
+    return this._lastItem.quantity;
+  },
+  ItemsJSON() {
+    return JSON.stringify(this._items);
   },
 
   ErrorCode() {

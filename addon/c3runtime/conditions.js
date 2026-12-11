@@ -11,6 +11,9 @@ const ERROR_ACTIONS = [
   "ownership",
   "purchase",
   "access-token",
+  "items",
+  "buy-item",
+  "consume-item",
 ];
 
 const sameKey = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
@@ -56,6 +59,22 @@ C3.Plugins.Gamavas_Pass.Cnds = {
   },
   OnPurchaseCancelled() {
     return true;
+  },
+
+  HasItem(key) {
+    return this._items.some((i) => i.quantity > 0 && sameKey(i.key, key));
+  },
+  OnItemsLoaded() {
+    return true;
+  },
+  OnItemBought(key) {
+    return sameKey(this._lastItem.key, key);
+  },
+  OnItemPurchaseCancelled() {
+    return true;
+  },
+  OnItemConsumed(key) {
+    return sameKey(this._lastItem.key, key);
   },
 
   OnError(action) {
